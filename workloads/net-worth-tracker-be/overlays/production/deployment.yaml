@@ -16,7 +16,7 @@ spec:
         - name: ghcr
       initContainers:
         - name: migrate
-          image: ghcr.io/cmontisci/net-worth-tracker-be:1d1adc11d8e4d0cebf843b5b2b4970f0b310ca2a
+          image: ghcr.io/cmontisci/net-worth-tracker-be:a4df0c3dc65522a5ff3c4a06cf12920989e8f461
           command:
             - php
             - bin/console
@@ -32,7 +32,7 @@ spec:
               readOnly: true
       containers:
         - name: net-worth-tracker-be
-          image: ghcr.io/cmontisci/net-worth-tracker-be:1d1adc11d8e4d0cebf843b5b2b4970f0b310ca2a
+          image: ghcr.io/cmontisci/net-worth-tracker-be:a4df0c3dc65522a5ff3c4a06cf12920989e8f461
           ports:
             - name: fpm
               containerPort: 9000
