@@ -16,7 +16,7 @@ spec:
         - name: ghcr
       containers:
         - name: messenger
-          image: ghcr.io/cmontisci/net-worth-tracker-be:4d5f949d818e172f0fc53720c8dfec60faee607d
+          image: ghcr.io/cmontisci/net-worth-tracker-be:7746e63bfa0234b72a4079fccd3d48597730f570
           command:
             - php
             - bin/console
