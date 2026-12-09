@@ -16,7 +16,7 @@ spec:
         - name: ghcr
       containers:
         - name: overlay
-          image: ghcr.io/cmontisci/overlay-web:89ce4ebf6bc7706dc595991886123646cd12aff8
+          image: ghcr.io/cmontisci/overlay-web:688877c98225615ce1482d1145d0551aa9a44810
           ports:
             - name: http
               containerPort: 80
