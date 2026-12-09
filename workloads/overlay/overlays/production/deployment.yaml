@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: overlay
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: overlay
+  template:
+    metadata:
+      labels:
+        app: overlay
+    spec:
+      imagePullSecrets:
+        - name: ghcr
+      containers:
+        - name: overlay
+          image: ghcr.io/cmontisci/overlay-web:89ce4ebf6bc7706dc595991886123646cd12aff8
+          ports:
+            - name: http
+              containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              memory: 128Mi
