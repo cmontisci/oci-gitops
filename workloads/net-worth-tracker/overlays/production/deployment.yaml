@@ -16,7 +16,7 @@ spec:
         - name: ghcr
       containers:
         - name: net-worth-tracker
-          image: ghcr.io/cmontisci/net-worth-tracker-fe:dbba22bf54aa9af552b365a08cc341d639e737db
+          image: ghcr.io/cmontisci/net-worth-tracker-fe:4e334c609dcbdbf3e94e24908d42970d4d888f1c
           ports:
             - name: http
               containerPort: 80
