@@ -1,0 +1,12 @@
+# Redirect HTTP → HTTPS per gli Ingress in apps. Usalo con l'annotation:
+#   traefik.ingress.kubernetes.io/router.middlewares: apps-redirect-https@kubernetescrd
+# Le richieste già HTTPS non vengono toccate; la challenge HTTP-01 ha un suo Ingress e non passa di qui.
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: redirect-https
+  namespace: apps
+spec:
+  redirectScheme:
+    scheme: https
+    permanent: true
