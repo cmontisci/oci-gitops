@@ -7,11 +7,12 @@ metadata:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
-  name: headlamp-admin
+  # Sola lettura (ClusterRole "view": niente Secret). Nome nuovo perché roleRef è immutabile.
+  name: headlamp-view
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
-  name: cluster-admin
+  name: view
 subjects:
   - kind: ServiceAccount
     name: headlamp
@@ -32,10 +33,15 @@ spec:
       labels:
         app: headlamp
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       serviceAccountName: headlamp
       containers:
         - name: headlamp
           image: ghcr.io/headlamp-k8s/headlamp:v0.46.0
+          securityContext:
+            allowPrivilegeEscalation: false
           args:
             - -in-cluster
             - -plugins-dir=/headlamp/plugins

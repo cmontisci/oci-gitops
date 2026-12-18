@@ -14,7 +14,7 @@ Senza SSH non puoi creare i secret né leggere la password iniziale di Argo CD (
 
 ## 1. Argo CD — login
 
-URL: [http://argocd.204.216.211.166.nip.io](http://argocd.204.216.211.166.nip.io)
+URL: [https://argocd.204.216.211.166.nip.io](https://argocd.204.216.211.166.nip.io) (ingress TLS da `platform/argocd-ingress.yaml`). Prima del sync di `platform`: `kubectl -n argocd port-forward svc/argocd-server 8080:80`.
 
 Password iniziale `admin` (solo se non l’hai già cambiata), dalla VM:
 
@@ -23,7 +23,7 @@ sudo kubectl -n argocd get secret argocd-initial-admin-secret \
   -o jsonpath='{.data.password}' | base64 -d; echo
 ```
 
-(`KUBECONFIG` di default sulla VM è `/etc/rancher/k3s/k3s.yaml`.)
+(`KUBECONFIG` di default sulla VM è `/etc/rancher/k3s/k3s.yaml`.) Cambiala al primo accesso, poi `kubectl -n argocd delete secret argocd-initial-admin-secret`.
 
 ## 2–3. Repo GitOps + Application root (script)
 
@@ -65,7 +65,18 @@ Poi in Argo CD: **Refresh + Sync** su `datastores-production` e `datastores-stag
 
 Sync `platform` (figlio di `oci-gitops`). Attendi pod `cert-manager` Ready e ClusterIssuer `letsencrypt-prod`.
 
-Poi pgAdmin: [https://pgadmin.204.216.211.166.nip.io](https://pgadmin.204.216.211.166.nip.io) (certificato dopo qualche minuto).
+pgAdmin: `kubectl -n apps port-forward svc/pgadmin 8081:80` → `http://localhost:8081` (nessun Ingress pubblico).
+
+## 5b. Database di un'app
+
+Ogni app ha un suo ruolo Postgres (non superuser), owner del suo database; le altre app non possono connettersi. Dopo aver creato il secret dell'app (con `DATABASE_NAME`, `DATABASE_USERNAME`, `DATABASE_PASSWORD`):
+
+```bash
+scp -r scripts/provision-app-db.sh scripts/lib ubuntu@204.216.211.166:/tmp/
+ssh ubuntu@204.216.211.166 bash /tmp/provision-app-db.sh apps nwt-config
+```
+
+Idempotente: rilancialo se cambi la password nel secret o dopo aver ricreato il volume Postgres.
 
 ## 6. Alloy / Loki (opzionale)
 

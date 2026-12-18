@@ -12,11 +12,17 @@ spec:
       labels:
         app: net-worth-tracker-be
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       imagePullSecrets:
         - name: ghcr
       initContainers:
         - name: migrate
           image: ghcr.io/cmontisci/net-worth-tracker-be:5bfba8699a30d45749c1dc732eeb59f1ee301ebd
+          securityContext:
+            allowPrivilegeEscalation: false
           command:
             - php
             - bin/console
@@ -33,6 +39,8 @@ spec:
       containers:
         - name: net-worth-tracker-be
           image: ghcr.io/cmontisci/net-worth-tracker-be:5bfba8699a30d45749c1dc732eeb59f1ee301ebd
+          securityContext:
+            allowPrivilegeEscalation: false
           ports:
             - name: fpm
               containerPort: 9000
@@ -51,6 +59,8 @@ spec:
               memory: 512Mi
         - name: nginx
           image: nginx:1.27-alpine
+          securityContext:
+            allowPrivilegeEscalation: false
           ports:
             - name: http
               containerPort: 80

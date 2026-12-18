@@ -1,0 +1,16 @@
+# Postgres e Valkey accettano connessioni solo da pod dello stesso namespace
+# (apps ↔ apps, apps-staging ↔ apps-staging). k3s applica le policy con kube-router.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: datastores-same-namespace
+spec:
+  podSelector:
+    matchExpressions:
+      - key: app
+        operator: In
+        values: [postgresql, valkey]
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector: {}

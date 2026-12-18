@@ -1,3 +1,5 @@
+# Niente Ingress: accesso solo con
+#   kubectl -n apps port-forward svc/pgadmin 8081:80  →  http://localhost:8081
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -43,16 +45,25 @@ spec:
       labels:
         app: pgadmin
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: pgadmin
           image: dpage/pgadmin4:9.18.0
+          securityContext:
+            allowPrivilegeEscalation: false
           ports:
             - name: http
-              containerPort: 80
+              containerPort: 8080
           envFrom:
             - secretRef:
                 name: pgadmin
           env:
+            # Porta alta: senza privilege escalation pgAdmin non può aprire la 80.
+            - name: PGADMIN_LISTEN_PORT
+              value: "8080"
             - name: PGADMIN_CONFIG_SERVER_MODE
               value: "True"
             - name: PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED
@@ -101,27 +112,3 @@ spec:
     - name: http
       port: 80
       targetPort: http
----
-apiVersion: networking.k8s.io/v1
-kind: Ingress
-metadata:
-  name: pgadmin
-  annotations:
-    cert-manager.io/cluster-issuer: letsencrypt-prod
-spec:
-  ingressClassName: traefik
-  tls:
-    - hosts:
-        - pgadmin.204.216.211.166.nip.io
-      secretName: pgadmin-tls
-  rules:
-    - host: pgadmin.204.216.211.166.nip.io
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: pgadmin
-                port:
-                  number: 80

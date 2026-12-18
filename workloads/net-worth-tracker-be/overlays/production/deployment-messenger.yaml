@@ -12,11 +12,17 @@ spec:
       labels:
         app: net-worth-tracker-be-messenger
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       imagePullSecrets:
         - name: ghcr
       containers:
         - name: messenger
           image: ghcr.io/cmontisci/net-worth-tracker-be:5bfba8699a30d45749c1dc732eeb59f1ee301ebd
+          securityContext:
+            allowPrivilegeEscalation: false
           command:
             - php
             - bin/console

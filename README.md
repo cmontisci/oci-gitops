@@ -42,7 +42,8 @@ Aggiungi o rimuovi `workloads/<app>/overlays/<env>/`: l’ApplicationSet crea o 
 
 Hostname pubblici (sen dominio dedicato): **nip.io** sull’IP pubblico della VM (`204.216.211.166` nel lab attuale). Esempi:
 
-- pgAdmin: `https://pgadmin.204.216.211.166.nip.io`
+- Argo CD: `https://argocd.204.216.211.166.nip.io`
+- pgAdmin: solo `kubectl -n apps port-forward svc/pgadmin 8081:80` → `http://localhost:8081` (nessun Ingress pubblico)
 - App future: `<app>.204.216.211.166.nip.io` / `staging-<app>.204.216.211.166.nip.io`
 
 Ingress: Traefik (k3s). TLS: cert-manager + ClusterIssuer `letsencrypt-prod` (HTTP-01).
@@ -182,7 +183,9 @@ Pianifica il cutover: Postgres non reinizializza se il volume non è vuoto.
 
 ## Accesso UI (senza Ingress)
 
-**Argo CD** — dopo bootstrap: `http://argocd.<IP>.nip.io` (HTTP) oppure port-forward.
+**Argo CD** — `https://argocd.<IP>.nip.io` (dopo il sync di `platform`) oppure port-forward.
+
+**pgAdmin** — `kubectl -n apps port-forward svc/pgadmin 8081:80` → `http://localhost:8081` (nessun Ingress pubblico).
 
 **Headlamp**:
 

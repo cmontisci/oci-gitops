@@ -1,0 +1,27 @@
+# Sostituisce l'Ingress HTTP di bootstrap creato da Ansible (stesso nome: Argo CD lo adotta).
+# Solo entrypoint websecure: la UI di login non risponde più in chiaro sulla porta 80.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: argocd-server
+  namespace: argocd
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - argocd.204.216.211.166.nip.io
+      secretName: argocd-server-tls
+  rules:
+    - host: argocd.204.216.211.166.nip.io
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: argocd-server
+                port:
+                  number: 80

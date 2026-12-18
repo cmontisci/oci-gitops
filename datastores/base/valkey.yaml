@@ -26,9 +26,15 @@ spec:
       labels:
         app: valkey
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: valkey
           image: valkey/valkey:9.1.2
+          securityContext:
+            allowPrivilegeEscalation: false
           command:
             - valkey-server
             - /etc/valkey/valkey.conf

@@ -12,11 +12,17 @@ spec:
       labels:
         app: net-worth-tracker
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       imagePullSecrets:
         - name: ghcr
       containers:
         - name: net-worth-tracker
           image: ghcr.io/cmontisci/net-worth-tracker-fe:926860e118059c49e3c12005c5f928e2b8a54614
+          securityContext:
+            allowPrivilegeEscalation: false
           ports:
             - name: http
               containerPort: 80

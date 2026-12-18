@@ -12,11 +12,17 @@ spec:
       labels:
         app: overlay
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       imagePullSecrets:
         - name: ghcr
       containers:
         - name: overlay
           image: ghcr.io/cmontisci/overlay-web:688877c98225615ce1482d1145d0551aa9a44810
+          securityContext:
+            allowPrivilegeEscalation: false
           ports:
             - name: http
               containerPort: 80
