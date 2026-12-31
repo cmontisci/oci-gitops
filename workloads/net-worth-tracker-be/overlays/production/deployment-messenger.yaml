@@ -20,7 +20,7 @@ spec:
         - name: ghcr
       containers:
         - name: messenger
-          image: ghcr.io/cmontisci/net-worth-tracker-be:5bfba8699a30d45749c1dc732eeb59f1ee301ebd
+          image: ghcr.io/cmontisci/net-worth-tracker-be:d888bb240ecf793b9e8fb6a686a8312de6318b66
           securityContext:
             allowPrivilegeEscalation: false
           command:
