@@ -20,7 +20,7 @@ spec:
         - name: ghcr
       initContainers:
         - name: migrate
-          image: ghcr.io/cmontisci/net-worth-tracker-be:d888bb240ecf793b9e8fb6a686a8312de6318b66
+          image: ghcr.io/cmontisci/net-worth-tracker-be:f306795688bb4aa687790175a99692bc4f4ffd6c
           securityContext:
             allowPrivilegeEscalation: false
           command:
@@ -38,7 +38,7 @@ spec:
               readOnly: true
       containers:
         - name: net-worth-tracker-be
-          image: ghcr.io/cmontisci/net-worth-tracker-be:d888bb240ecf793b9e8fb6a686a8312de6318b66
+          image: ghcr.io/cmontisci/net-worth-tracker-be:f306795688bb4aa687790175a99692bc4f4ffd6c
           securityContext:
             allowPrivilegeEscalation: false
           ports:
