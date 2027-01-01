@@ -20,7 +20,7 @@ spec:
         - name: ghcr
       containers:
         - name: net-worth-tracker
-          image: ghcr.io/cmontisci/net-worth-tracker-fe:e86c920b5130cfe3f9bc4376312dc798a237f6ba
+          image: ghcr.io/cmontisci/net-worth-tracker-fe:f6e1d0ee6a9e798bdbf2e2475c18926ac5347ba2
           securityContext:
             allowPrivilegeEscalation: false
           ports:
